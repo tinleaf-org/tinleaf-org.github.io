@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071811">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>Tinleaf</title>
+<link rel="icon" href="live-oak.svg">
+<link rel="preload" href="cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="oak.css?v=4">
+<main>
+  <div class="scene" aria-hidden="true">
+    <canvas></canvas>
+    <div class="mist"></div>
+    <canvas class="bough west"></canvas>
+    <canvas class="bough east"></canvas>
+  </div>
+  <div class="air" aria-hidden="true"></div>
+  <button class="relic" aria-label="Stir the fireflies around the silver live oak leaf"><span class="leaf"></span></button>
+  <h1>Tinleaf</h1>
+  <svg class="mark" viewBox="0 0 200 24" fill="currentColor" aria-hidden="true">
+    <path d="M0 12L85 11.5V12.5ZM200 12L115 11.5V12.5Z"/>
+    <circle cx="88" cy="12" r="1.3"/><circle cx="112" cy="12" r="1.3"/>
+    <path d="M100 1Q100 12 92 12Q100 12 100 23Q100 12 108 12Q100 12 100 1"/>
+  </svg>
+  <div class="moth" hidden aria-hidden="true">
+    <svg viewBox="0 0 100 80">
+      <defs>
+        <linearGradient id="silver" x2=".9" y2="1">
+          <stop stop-color="#fffde8"/><stop offset=".46" stop-color="#91b8b8"/>
+          <stop offset=".69" stop-color="#eefbf8"/><stop offset="1" stop-color="#61868a"/>
+        </linearGradient>
+        <g id="wing" fill="url(#silver)" stroke="#eefae8" stroke-width=".85">
+          <path d="M49 38Q20 29 21 50Q21 58 31 59Q40 62 27 77Q45 70 49 38Z"/>
+          <path d="M49 42Q38 8 3 9Q7 19 9 34Q12 48 49 42Z"/>
+          <path d="M49 41Q23 31 3 9M49 41Q17 39 8 28M46 43L30 57" stroke="#435f57" fill="none" opacity=".5"/>
+          <circle cx="26" cy="29" r="4" fill="#456461"/><circle cx="25" cy="28" r="1" fill="white"/>
+        </g>
+      </defs>
+      <use class="wing" href="#wing"/><g transform="translate(100 0) scale(-1 1)"><use class="wing" href="#wing"/></g>
+      <path d="M40 14Q49 20 50 30Q51 20 60 14" fill="none" stroke="#f8fff3"/>
+      <ellipse cx="50" cy="38" rx="3" ry="13" fill="#fffbe7"/>
+    </svg>
+  </div>
+  <button class="acorn" hidden aria-label="Plant the acorn">
+    <svg viewBox="0 0 48 54" aria-hidden="true">
+      <defs><linearGradient id="nut">
+        <stop stop-color="#373831"/><stop offset=".33" stop-color="#918875"/>
+        <stop offset=".7" stop-color="#655b49"/><stop offset="1" stop-color="#303025"/>
+      </linearGradient></defs>
+      <g transform="rotate(23 24 27)" stroke="#918e76" stroke-width="1.1">
+        <path d="M12 22Q12 43 24 47Q36 42 36 22Z" fill="url(#nut)"/>
+        <path d="M24 16Q22 7 29 4" fill="none" stroke-width="3"/>
+        <path d="M10 23Q11 11 24 13Q37 12 38 23Q26 29 10 23Z" fill="#3e4033"/>
+        <path d="M12 20L16 23L20 20L24 24L28 20L32 23L36 20M17 16L21 19L25 16L29 19L32 17" fill="none"/>
+      </g>
+    </svg>
+  </button>
+  <svg class="sprout" hidden viewBox="0 0 100 125" aria-hidden="true">
+    <path d="M51 117Q36 77 60 34M48 87Q45 73 27 65M49 72Q56 60 72 58" fill="none" stroke="#738b70" stroke-width="2"/>
+    <g fill="#426450" stroke="#72927a">
+      <path d="M49 88Q12 87 9 55Q42 51 49 88Z"/>
+      <path d="M50 70Q64 37 92 50Q78 78 50 70Z"/>
+      <path d="M57 44Q46 21 76 5Q82 32 57 44Z"/>
+    </g>
+    <path d="M49 88L17 61M50 70L84 53M57 44L73 12" stroke="#879f85" fill="none"/>
+    <ellipse cx="51" cy="118" rx="22" ry="2" fill="#243b30" opacity=".66"/>
+  </svg>
+</main>
+<script src="grove.js?v=2"></script>
+<script src="oak.js?v=4"></script>
+</html>

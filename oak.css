@@ -1,0 +1,58 @@
+@font-face{font-family:Cinzel;src:url(cinzel-latin-400-normal.woff2) format('woff2');font-display:swap}
+body{margin:0;background:#04100b;color:#e6f4e9}
+main{isolation:isolate;position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#2c5045,#031411)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.relic{position:relative;border:none;padding:0;background:none;width:min(42vh,68vw,480px);aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:12px;border-radius:50%}
+button:focus-visible{outline:1px solid #cadfd1}
+.leaf,.leaf:after,.leaf:before{display:block;position:absolute;inset:0}
+.leaf{background:url(live-oak.svg) center/contain no-repeat;filter:drop-shadow(0 8px 11px #0007) drop-shadow(0 0 25px #afffef38);transform:perspective(900px) rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) rotate(0deg);transition:transform .45s ease-out}
+.leaf:after,.leaf:before{content:"";-webkit-mask:url(live-oak.svg) center/contain no-repeat;mask:url(live-oak.svg) center/contain no-repeat}
+.leaf:before{background:radial-gradient(ellipse at var(--hx,57%) var(--hy,42%),#ffffffe3,transparent 28%),linear-gradient(var(--angle,118deg),transparent 29%,#99fdea88 40%,#b4baffbb 46%,#ffc5ebaa 49%,#fff4c6cc 52%,#95fedf99 57%,transparent 69%) var(--shine,47%) center/350% 100%;mix-blend-mode:screen;opacity:.6;transition:background-position .4s}
+.leaf:after{background:linear-gradient(115deg,transparent 44%,#efffff61,transparent 56%) 100% center/340% 100%}
+h1{font:400 min(8.7vh,13vw,104px)/1.15 Cinzel,Georgia,serif;margin:min(1.8vh,4vw) 0 0;letter-spacing:.17em;padding-left:.17em;text-shadow:0 2px 22px #b6ffec33,0 2px 8px #03120f}
+.mark{width:min(21vh,33vw,230px);margin-top:2vh;color:#bacfc1}
+.air{position:absolute;inset:0;pointer-events:none;z-index:-1}
+i{position:absolute;background:#fffac2;box-shadow:0 0 5px 1px #d3f58699,0 0 12px 3px #b3ff6e40;border-radius:50%;aspect-ratio:1}
+@media(prefers-reduced-motion:no-preference){
+ .relic{animation:float 7s ease-in-out infinite}
+ .leaf:after{animation:glint 11s ease-in-out infinite}
+ .lit .leaf:after{animation:flash 1.4s ease-out}
+}
+@keyframes float{50%{transform:translateY(-3%) rotate(2deg)}}
+@keyframes glint{0%,70%{background-position:100% center}98%,100%{background-position:0% center}}
+@keyframes flash{to{background-position:0% center}}
+@media(prefers-reduced-motion:reduce){.lit .leaf{filter:drop-shadow(0 0 20px #b8ffdb44)}}
+[hidden]{display:none!important}
+.scene,.mist{position:absolute;inset:0;pointer-events:none}
+.scene{z-index:-2}
+.mist{
+  inset:-8% -20%;
+  background:radial-gradient(ellipse 38% 8% at 29% 59%,#bce8e114,transparent),
+             radial-gradient(ellipse 42% 12% at 69% 47%,#a5e5cd1b,transparent),
+             radial-gradient(ellipse 43% 8% at 44% 80%,#caead415,transparent);
+}
+.leaf{transition:transform .32s ease-out,filter .6s}
+.landing{top:41%;left:54%;width:4px;box-shadow:0 0 6px #c7daa7}
+.acorn,.sprout,.moth{position:absolute;padding:0;z-index:2}
+.acorn{width:54px;height:58px;top:87%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.acorn svg{width:26px;opacity:.78}
+.sprout{width:clamp(29px,5vmin,44px);bottom:6%;pointer-events:none;opacity:.76;transform-origin:50% 95%}
+.moth{width:clamp(22px,3.6vmin,38px);top:19%;left:71%;pointer-events:none;filter:opacity(.46)}
+.wing{transform-origin:50px 40px}
+@media(prefers-reduced-motion:no-preference){
+ .mist{animation:drift 21s ease-in-out infinite alternate}
+ .west{transform-origin:0 22%;animation:breeze 9s ease-in-out infinite alternate}
+ .east{transform-origin:100% 22%;animation:breeze 12s -5s ease-in-out infinite alternate-reverse}
+ .wing{animation:flutter .24s ease-in-out infinite alternate}
+ .sprout{animation:grow 6s ease-out both}
+ .sprout g{transform-origin:50px 68px;animation:grow 3s 2s ease-out both}
+}
+@keyframes breeze{from{transform:scale(1.014) skewY(-.55deg)}to{transform:scale(1.022) skewY(.6deg)}}
+@keyframes drift{from{transform:translate(-9%,3%);opacity:.38}to{transform:translate(12%,-3%);opacity:1}}
+@keyframes flutter{to{transform:scaleX(.27)}}
+@keyframes grow{from{transform:scale(.02,.01);opacity:0}to{transform:scale(1);opacity:.76}}
+
+@media(prefers-reduced-motion:reduce){
+  .relic .leaf{transition:none}
+}
